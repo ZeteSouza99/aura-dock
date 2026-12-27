@@ -4,7 +4,7 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## Não lançado
+## [0.6.1] - 2026-12-27
 
 ### Corrigido
 
