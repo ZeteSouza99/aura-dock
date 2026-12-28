@@ -8,6 +8,7 @@ using AuraDock.Desktop.Common.Popups;
 using AuraDock.Desktop.Features.Menus;
 using AuraDock.Domain.Theming.Launcher;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Launcher;
 
 namespace AuraDock.Desktop.Features.Launcher;
@@ -125,7 +126,7 @@ internal sealed class LauncherView : DockPanel
     private IEnumerable<MenuEntry> GetMenu(InstalledApp app)
     {
         yield return new MenuEntry(T("Open"), () => actions.Open(app));
-        var isOwn = OwnApps.Find(app.Target) is not null;
+        var isOwn = OwnAppTarget.Find(app.Target) is not null;
         if (!isOwn) yield return new MenuEntry(T("Open as administrator"), () => actions.OpenAsAdministrator(app));
         yield return MenuEntry.Separator;
         if (actions.CanPin(app)) yield return new MenuEntry(T("Add to dock"), () => actions.PinToDock(app));

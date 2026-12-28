@@ -11,6 +11,7 @@ using AuraDock.Desktop.Features.Menus;
 using AuraDock.Desktop.Features.Terminal.Painting;
 using AuraDock.Desktop.Features.Terminal.Tabs;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Terminal.Options;
 using AuraDock.UseCases.Terminal.Shells;
 
@@ -32,6 +33,7 @@ internal sealed class TerminalWindow : Window, IThemedWindow
 
     public TerminalWindow(TerminalServices services, TerminalActions actions, ShellTheme theme)
     {
+        WindowIdentity.Set(this, OwnApp.Terminal);
         this.services = services;
         this.actions = actions;
         this.theme = theme;

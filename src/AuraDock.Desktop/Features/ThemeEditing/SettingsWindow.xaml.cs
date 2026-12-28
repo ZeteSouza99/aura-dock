@@ -9,6 +9,7 @@ using AuraDock.Desktop.Features.ThemeEditing.Apps;
 using AuraDock.Desktop.Features.ThemeEditing.Definitions;
 using AuraDock.Domain.Theming.Presets;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 
 namespace AuraDock.Desktop.Features.ThemeEditing;
 
@@ -25,6 +26,7 @@ public partial class SettingsWindow : Window
 
     internal SettingsWindow(ThemeEditor theme, DockItemsEditor dockItems, DockIconFactory icons, IconLoader loader)
     {
+        WindowIdentity.Set(this, OwnApp.DockSettings);
         this.theme = theme;
         this.dockItems = dockItems;
         this.icons = icons;

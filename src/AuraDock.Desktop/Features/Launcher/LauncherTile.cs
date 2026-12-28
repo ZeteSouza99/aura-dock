@@ -6,6 +6,7 @@ using AuraDock.Desktop.Common.Popups;
 using AuraDock.Domain.Theming.Icons;
 using AuraDock.Domain.Theming.Launcher;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Launcher;
 
 namespace AuraDock.Desktop.Features.Launcher;
@@ -21,7 +22,7 @@ internal static class LauncherTile
         var size = isList ? ListIconSize : theme.Launcher.IconSize;
         var usesTiles = theme.Appearance.IconStyle != IconStyle.Original;
         var icon = new ContentControl { Width = size, Height = size, Focusable = false };
-        if (OwnApps.Find(app.Target) is { } own) icon.Content = IconTileFactory.CreateOwn(own, theme);
+        if (OwnAppTarget.Find(app.Target) is { } own) icon.Content = IconTileFactory.CreateOwn(own, theme);
         else icons.Load(app.Target, theme.Appearance, artwork => icon.Content = IconTileFactory.Create(artwork, theme, usesTiles));
 
         var label = new TextBlock

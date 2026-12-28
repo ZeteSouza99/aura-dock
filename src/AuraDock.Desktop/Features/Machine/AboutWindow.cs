@@ -5,7 +5,9 @@ using System.Windows.Shapes;
 using AuraDock.Desktop.Common.Controls;
 using AuraDock.Desktop.Common.Dialogs;
 using AuraDock.Desktop.Common.Drawing;
+using AuraDock.Desktop.Common.Windowing;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Common.Formatting;
 using AuraDock.UseCases.Computer.Machine;
 using AuraDock.UseCases.Storage.Analysis;
@@ -19,6 +21,7 @@ internal sealed class AboutWindow : GlassWindow
 
     public AboutWindow(MachineInformation machine, ShellTheme theme, Action openMore) : base(T("About this PC"), theme, false)
     {
+        WindowIdentity.Set(this, OwnApp.About);
         this.machine = machine;
         Width = 460;
         SizeToContent = SizeToContent.Height;

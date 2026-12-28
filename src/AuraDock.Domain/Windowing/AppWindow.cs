@@ -21,15 +21,18 @@ public sealed record AppWindow(
     // Only for sites installed as apps.
     public WebApp? WebApp { get; init; }
 
+    // Only for the windows of Aura Dock.
+    public OwnApp? Own { get; init; }
+
     public bool IsStoreApp => ProcessPath.StartsWith(StorePrefix, StringComparison.OrdinalIgnoreCase);
 
     // What opens the app and has its icon.
-    public string Target => WebApp?.Target ?? ProcessPath;
+    public string Target => Own is { } own ? OwnAppTarget.Get(own) : WebApp?.Target ?? ProcessPath;
 
     public bool IsShellItem => WebApp is not null || IsStoreApp;
 
     // Windows with the same key belong to the same app.
-    public string AppKey => WebApp?.Id ?? ProcessName;
+    public string AppKey => Own is { } own ? OwnAppTarget.Get(own) : WebApp?.Id ?? ProcessName;
 
     public bool IsSameApp(AppWindow other) => AppKey.Equals(other.AppKey, StringComparison.OrdinalIgnoreCase);
 }

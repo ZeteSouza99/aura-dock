@@ -14,4 +14,5 @@ public sealed class WindowSurfaces : IWindowSurfaces
     public void OrderAbove(nint window, nint other) => OverlayWindow.OrderAbove(window, other);
     public void KeepAbove(nint window, nint other) => OverlayWindow.KeepAbove(window, other);
     public void RaiseToTop(nint window) => OverlayWindow.RaiseToTop(window);
+    public void Identify(nint window, OwnApp app) => OwnWindowMark.Set(window, app);
 }

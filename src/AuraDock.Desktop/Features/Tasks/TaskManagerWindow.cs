@@ -3,7 +3,9 @@ using System.Windows.Controls;
 using AuraDock.Desktop.Common.Controls;
 using AuraDock.Desktop.Common.Dialogs;
 using AuraDock.Desktop.Common.Icons;
+using AuraDock.Desktop.Common.Windowing;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Tasks;
 
 namespace AuraDock.Desktop.Features.Tasks;
@@ -15,6 +17,7 @@ internal sealed class TaskManagerWindow : GlassWindow
 
     public TaskManagerWindow(TaskMonitor monitor, MachineLoadSources load, IconLoader icons, ShellTheme theme) : base(T("Task Manager"), theme, true)
     {
+        WindowIdentity.Set(this, OwnApp.TaskManager);
         Width = 900;
         Height = 640;
         MinWidth = 720;

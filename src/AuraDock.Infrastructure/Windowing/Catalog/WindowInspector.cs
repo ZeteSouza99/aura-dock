@@ -35,7 +35,7 @@ internal static class WindowInspector
     public static AppWindow Describe(nint window)
     {
         var (name, path) = GetApp(window);
-        return new AppWindow(window, name, path, IsFullscreen(window), User32.IsIconic(window), User32.IsZoomed(window), GetBounds(window)) { Title = GetTitle(window), IsPinned = OverlayWindow.IsTopmost(window), IsOverlay = IsClickThrough(window), WebApp = WebAppWindow.Find(window) };
+        return new AppWindow(window, name, path, IsFullscreen(window), User32.IsIconic(window), User32.IsZoomed(window), GetBounds(window)) { Title = GetTitle(window), IsPinned = OverlayWindow.IsTopmost(window), IsOverlay = IsClickThrough(window), WebApp = WebAppWindow.Find(window), Own = IsOwnWindow(window) ? OwnWindowMark.Find(window) : null };
     }
 
     // The plain window rectangle includes invisible resize borders.

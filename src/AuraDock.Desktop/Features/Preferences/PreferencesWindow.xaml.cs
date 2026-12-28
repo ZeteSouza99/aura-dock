@@ -7,6 +7,7 @@ using AuraDock.Desktop.Features.Preferences.Accounts;
 using AuraDock.Desktop.Features.Preferences.Layout;
 using AuraDock.Desktop.Features.Preferences.Rows;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Common.Text;
 
 namespace AuraDock.Desktop.Features.Preferences;
@@ -22,6 +23,7 @@ public partial class PreferencesWindow : Window, IThemedWindow
 
     internal PreferencesWindow(PreferenceServices services, PreferenceNavigation navigation, ShellTheme theme)
     {
+        WindowIdentity.Set(this, OwnApp.Settings);
         this.services = services;
         this.navigation = navigation;
         this.theme = theme;

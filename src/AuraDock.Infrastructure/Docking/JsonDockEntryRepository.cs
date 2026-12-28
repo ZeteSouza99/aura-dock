@@ -9,7 +9,6 @@ namespace AuraDock.Infrastructure.Docking;
 
 public sealed class JsonDockEntryRepository(ConfigurationFolder folder, StartAppCatalog startApps, OwnEntryNames ownNames) : IDockEntryRepository
 {
-    private const string OwnProcessName = "AuraDock";
     private const string RecycleBinTarget = "shell:RecycleBinFolder";
     private IReadOnlyList<DockItemDefinition> lastValid = DefaultApps.All;
 
@@ -60,7 +59,7 @@ public sealed class JsonDockEntryRepository(ConfigurationFolder folder, StartApp
     {
         DockEntryKind.Separator => new DockEntry(DockEntryKind.Separator),
         DockEntryKind.StartMenu => new DockEntry(DockEntryKind.StartMenu, definition.Name),
-        DockEntryKind.Files => new DockEntry(DockEntryKind.Files, definition.Name, OwnProcessName),
+        DockEntryKind.Files => new DockEntry(DockEntryKind.Files, definition.Name),
         DockEntryKind.Settings => new DockEntry(DockEntryKind.Settings, definition.Name),
         DockEntryKind.Terminal => new DockEntry(DockEntryKind.Terminal, definition.Name),
         DockEntryKind.RecycleBin => new DockEntry(DockEntryKind.RecycleBin, definition.Name, "", RecycleBinTarget, true, false),
