@@ -4,7 +4,9 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## [0.7.0] - 2026-12-27
+
+Aura Dock welcomes who arrives, tells what each version brought, and shows its own windows in the dock.
 
 ### Added
 
@@ -12,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- With **Tell me when there is a new version** turned on, the page of Aura Dock in the settings looks for a new version when it opens, at most once an hour, and shows it without **Check**. The version of the notice is already there when the notice is clicked.
+- With **Tell me when there is a new version** turned on, the page of Aura Dock in the settings looks for a new version when it opens, at most once an hour, and shows it without **Check**. Clicking the notice opens the page with the new version already there.
 
 ### Fixed
 
