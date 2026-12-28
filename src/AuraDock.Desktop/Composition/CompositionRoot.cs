@@ -1,4 +1,5 @@
 using System.IO;
+using System.Windows.Threading;
 using AuraDock.Desktop.Common.Drawing;
 using AuraDock.Desktop.Common.Icons;
 using AuraDock.Desktop.Common.Windowing;
@@ -15,6 +16,7 @@ using AuraDock.Desktop.Features.Preferences.OwnSettings;
 using AuraDock.Desktop.Features.Preferences;
 using AuraDock.Desktop.Features.Terminal;
 using AuraDock.Desktop.Features.ThemeEditing;
+using AuraDock.Desktop.Features.Welcome;
 using AuraDock.Desktop.Features.Tray;
 using AuraDock.Desktop.Features.Windowing.Headers;
 using AuraDock.Desktop.Features.Windowing.Motion;
@@ -22,6 +24,7 @@ using AuraDock.Desktop.Features.Windowing.Overview;
 using AuraDock.Desktop.Features.Windowing.Previews;
 using AuraDock.Desktop.Features.Windowing.Snapping;
 using AuraDock.Desktop.Shell;
+using AuraDock.Domain.Common.Languages;
 using AuraDock.Infrastructure.Common.Configuration;
 using AuraDock.Infrastructure.Computer.Appearance;
 using AuraDock.Infrastructure.DesktopArea;
@@ -45,6 +48,7 @@ using AuraDock.Infrastructure.Terminal;
 using AuraDock.Infrastructure.Theming;
 using AuraDock.Infrastructure.Tray;
 using AuraDock.Infrastructure.Wallpapers;
+using AuraDock.Infrastructure.Welcome;
 using AuraDock.Infrastructure.Windowing.Catalog;
 using AuraDock.Infrastructure.Windowing.Headers;
 using AuraDock.Infrastructure.Windowing.Motion;
@@ -66,6 +70,7 @@ using AuraDock.UseCases.Terminal.Options;
 using AuraDock.UseCases.Terminal.Plugins;
 using AuraDock.UseCases.Theming;
 using AuraDock.UseCases.Wallpapers;
+using AuraDock.UseCases.Welcome;
 using AuraDock.UseCases.Windowing.Overview;
 using AuraDock.UseCases.Windowing.Placement;
 using AuraDock.UseCases.Windowing.Snapping;
@@ -81,6 +86,8 @@ internal sealed class CompositionRoot : IDisposable
     private readonly NativeSnapBar nativeSnapBar;
     private readonly BackgroundServices background;
     private readonly TransferMonitor transfers;
+    private readonly WelcomeOpening welcome;
+    private readonly SystemWindows systemWindows;
 
     public CompositionRoot(ConfigurationFolder folder, LanguageServices language)
     {
@@ -118,7 +125,9 @@ internal sealed class CompositionRoot : IDisposable
             new GitStatusReader(),
             TimeProvider.System);
         var preferences = PreferencesModule.Create(core, background, terminalServices, wallpapers, language);
-        var systemWindows = new SystemWindows(new ProcessCatalog(windows, core.Titles), CoreServices.CreateLoadSources(), core.Machine, system, trash, iconLoader, preferences);
+        welcome = new WelcomeOpening(new JsonWelcomeRepository(Folder), AppVersion.Current);
+        var welcomeServices = new WelcomeServices(welcome, new ReleaseNotesReader(new EmbeddedChangelog(Translator.Culture), AppVersion.Current), preferences.Startup, background.Updates.Notice, system, AppVersion.Current);
+        systemWindows = new SystemWindows(new ProcessCatalog(windows, core.Titles), CoreServices.CreateLoadSources(), core.Machine, system, trash, iconLoader, preferences, welcomeServices);
         var windowMotion = new WindowMotionController(windows, new WindowCommands(), previews, core.Thumbnails, new ScreenPictures(), new NativeMinimizeAnimation());
         var pinning = new WindowPinning(new WindowLayers());
         var menus = new MenuCatalog(system, windows, windowMotion, pinning, pin, launcher, library, systemWindows);
@@ -183,6 +192,8 @@ internal sealed class CompositionRoot : IDisposable
         Shell.Start();
         PreferenceGuard.Report = Folder.Log;
         background.Start(Shell.ShowQuiet, Shell.AnnounceUpdate);
+        // After the dock is drawn, so that the welcome does not open over an empty screen.
+        if (welcome.IsDue) Dispatcher.CurrentDispatcher.BeginInvoke(systemWindows.ShowWelcome, DispatcherPriority.ApplicationIdle);
     }
 
     // Also runs when the app is ending because of an error.

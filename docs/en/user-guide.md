@@ -10,6 +10,12 @@ To update, open **Settings > Aura Dock** and choose **Check**. If there is a new
 
 To remove it, use **Settings > Apps > Installed apps** in Windows. It asks if you also want to delete your settings, and keeps them if you say no. Pictures you added to `wallpapers` stay in the folder.
 
+## Welcome
+
+After the install, and after each update, Aura Dock opens a window with the first steps, the options that start turned off and what the version brought. What is new comes from inside the program, without the internet.
+
+**Do not show again** stops the window from opening by itself. It stays in **Settings** > **Aura Dock** > **Welcome and what is new**, and there the same button makes it open again after each update.
+
 ## Close it
 
 Right-click the dock and choose **Close the dock**. The Windows taskbar comes back by itself. If it does not, run `Stop-Process -Name explorer -Force`.

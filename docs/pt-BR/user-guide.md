@@ -10,6 +10,12 @@ Para atualizar, abra **Configurações > Aura Dock** e escolha **Procurar**. Se 
 
 Para remover, use **Configurações > Aplicativos > Aplicativos instalados** no Windows. Ele pergunta se você quer apagar também as configurações, e mantém se você disser que não. As imagens que você pôs em `wallpapers` ficam na pasta.
 
+## Boas-vindas
+
+Depois de instalar, e depois de cada atualização, o Aura Dock abre uma janela com os primeiros passos, as opções que vêm desligadas e o que a versão trouxe. As novidades vêm de dentro do programa, sem usar a internet.
+
+**Não mostrar de novo** faz a janela parar de abrir sozinha. Ela continua em **Configurações** > **Aura Dock** > **Boas-vindas e novidades**, e ali o mesmo botão faz ela voltar a abrir depois de cada atualização.
+
 ## Fechar
 
 Botão direito no dock > **Fechar o dock**. A barra do Windows volta sozinha. Se não voltar, rode `Stop-Process -Name explorer -Force`.

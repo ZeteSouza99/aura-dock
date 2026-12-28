@@ -8,6 +8,7 @@ using AuraDock.Desktop.Features.Preferences.Wallpapers;
 using AuraDock.Desktop.Features.Preferences;
 using AuraDock.Desktop.Features.Tasks;
 using AuraDock.Desktop.Features.ThemeEditing;
+using AuraDock.Desktop.Features.Welcome;
 using AuraDock.Domain.Theming;
 using AuraDock.UseCases.Computer.Machine;
 using AuraDock.UseCases.Files.Trash;
@@ -23,7 +24,8 @@ internal sealed class SystemWindows(
     ISystemActions system,
     ITrash trash,
     IconLoader icons,
-    PreferenceServices preferences)
+    PreferenceServices preferences,
+    WelcomeServices welcome)
 {
     private readonly Dictionary<Type, Window> windows = [];
 
@@ -40,8 +42,10 @@ internal sealed class SystemWindows(
 
     public void ShowPreferences() => Show(() => new PreferencesWindow(
         preferences,
-        new PreferenceNavigation(ShowAbout, ShowTaskManager, page => SettingsRequested?.Invoke(page), path => FolderRequested?.Invoke(path)),
+        new PreferenceNavigation(ShowAbout, ShowTaskManager, ShowWelcome, page => SettingsRequested?.Invoke(page), path => FolderRequested?.Invoke(path)),
         Theme));
+
+    public void ShowWelcome() => Show(() => new WelcomeWindow(welcome, Theme, page => SettingsRequested?.Invoke(page)));
 
     public void ShowWallpapers() => ShowPreferences(WallpaperPage.Title);
 

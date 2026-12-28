@@ -11,6 +11,9 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Languages\*.json" LogicalName="%(Filename)%(Extension)" />
+    <!-- The welcome shows what the version in use brought, without the internet.
+         Without WithCulture, the build takes pt-BR in the name as a language and moves the file to another assembly. -->
+    <EmbeddedResource Include="..\..\CHANGELOG*.md" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Terminal\Scripts\**\*" CopyToOutputDirectory="PreserveNewest" />

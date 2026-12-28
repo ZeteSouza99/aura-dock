@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## Unreleased
 
+### Added
+
+- A welcome window opens after the install and after each update, with the first steps, the options that start turned off and what the version brought. **Do not show again** stops it, and it stays in **Settings** > **Aura Dock**.
+
 ### Changed
 
 - With **Tell me when there is a new version** turned on, the page of Aura Dock in the settings looks for a new version when it opens, at most once an hour, and shows it without **Check**. The version of the notice is already there when the notice is clicked.
