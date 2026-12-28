@@ -4,6 +4,12 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## Não lançado
+
+### Mudado
+
+- Com **Avisar quando houver versão nova** ligado, a página do Aura Dock nas configurações procura versão nova ao abrir, no máximo uma vez por hora, e mostra sem o **Procurar**. A versão do aviso já está lá quando se clica no aviso.
+
 ## [0.6.1] - 2026-12-27
 
 ### Corrigido

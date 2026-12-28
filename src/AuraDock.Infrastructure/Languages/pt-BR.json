@@ -577,7 +577,7 @@
   "It did not work": "Não deu certo",
   "You already have the newest version": "Você já tem a versão mais nova",
   "Tell me when there is a new version": "Avisar quando houver versão nova",
-  "Checks GitHub once a day. Nothing is installed without you asking.": "Consulta o GitHub uma vez por dia. Nada é instalado sem você pedir.",
+  "Checks GitHub once a day, and when this page opens. Nothing is installed without you asking.": "Consulta o GitHub uma vez por dia, e quando esta página abre. Nada é instalado sem você pedir.",
   "Version {0} available": "Versão {0} disponível",
   "Update|action": "Atualizar",
   "Your settings are kept.": "Suas configurações são mantidas.",

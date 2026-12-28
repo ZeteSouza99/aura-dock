@@ -6,18 +6,29 @@ namespace AuraDock.Desktop.Features.Preferences.OwnSettings;
 
 internal sealed class AppUpdateRows(AppUpdateServices services, PageContext page)
 {
-    private bool hasSearched;
-    private AppRelease? newer;
     private string? failure;
 
     public IReadOnlyList<PreferenceRow> Create() =>
     [
         new HeadingRow(T("Update")),
-        new LiveRows(T("Look for a new version"), refresh => Task.FromResult(CreateRows(refresh)))
+        new LiveRows(T("Look for a new version"), ReadAsync)
     ];
+
+    // The rows do not wait for GitHub: without internet the answer takes long, and the switch must be there.
+    private Task<IReadOnlyList<PreferenceRow>> ReadAsync(Action refresh)
+    {
+        _ = RenewAsync(refresh);
+        return Task.FromResult(CreateRows(refresh));
+    }
+
+    private async Task RenewAsync(Action refresh)
+    {
+        if (await services.Notice.RenewAsync()) refresh();
+    }
 
     private IReadOnlyList<PreferenceRow> CreateRows(Action refresh)
     {
+        var newer = services.Search.Newer;
         var rows = new List<PreferenceRow>();
         if (newer is not null)
         {
@@ -29,8 +40,8 @@ internal sealed class AppUpdateRows(AppUpdateServices services, PageContext page
             rows.Add(new ActionRow(T("Look for a new version"), T("Check"), () => SearchAsync(refresh), T("Checks the page of the project on GitHub.")));
         }
         if (failure is not null) rows.Add(new InformationRow(T("It did not work"), failure));
-        else if (hasSearched && newer is null) rows.Add(new InformationRow(T("You already have the newest version"), ""));
-        rows.Add(SwitchRow.Create(T("Tell me when there is a new version"), () => services.Notice.IsOn, value => services.Notice.IsOn = value, T("Checks GitHub once a day. Nothing is installed without you asking.")));
+        else if (newer is null && services.Search.HasRecentAnswer) rows.Add(new InformationRow(T("You already have the newest version"), ""));
+        rows.Add(SwitchRow.Create(T("Tell me when there is a new version"), () => services.Notice.IsOn, value => services.Notice.IsOn = value, T("Checks GitHub once a day, and when this page opens. Nothing is installed without you asking.")));
         return rows;
     }
 
@@ -42,11 +53,7 @@ internal sealed class AppUpdateRows(AppUpdateServices services, PageContext page
             : new ActionRow(label, T("Download ↗"), () => RowActions.Run(() => page.System.OpenAddress(release.Page)), T("Download it from the page of the project."));
     }
 
-    private Task SearchAsync(Action refresh) => TryAsync(async () =>
-    {
-        newer = await services.Search.FindNewerAsync();
-        hasSearched = true;
-    }, refresh);
+    private Task SearchAsync(Action refresh) => TryAsync(() => services.Search.FindNewerAsync(), refresh);
 
     private async Task InstallAsync(AppRelease release, ReleaseFile installer, Action refresh)
     {
