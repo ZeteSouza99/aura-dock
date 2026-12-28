@@ -37,6 +37,7 @@ flowchart TD
 | `Computer/*` | What can be adjusted in Windows: display, sound, network, power, accounts |
 | `AppUpdates` | New versions of Aura Dock itself |
 | `Languages` | Language of the interface: which ones exist, the choice and the dictionaries |
+| `Welcome` | Welcome window: when it opens by itself and what the version brought |
 | `Common` | What serves more than one context |
 
 `Infrastructure/Native` has the declarations of Windows functions, one file per library.

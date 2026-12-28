@@ -6,6 +6,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 
 ## Não lançado
 
+### Adicionado
+
+- Uma janela de boas-vindas abre depois de instalar e depois de cada atualização, com os primeiros passos, as opções que vêm desligadas e o que a versão trouxe. **Não mostrar de novo** faz ela parar, e ela continua em **Configurações** > **Aura Dock**.
+
 ### Mudado
 
 - Com **Avisar quando houver versão nova** ligado, a página do Aura Dock nas configurações procura versão nova ao abrir, no máximo uma vez por hora, e mostra sem o **Procurar**. A versão do aviso já está lá quando se clica no aviso.
