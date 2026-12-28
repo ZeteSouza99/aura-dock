@@ -4,6 +4,23 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org).
 
+## [0.7.0] - 2026-12-27
+
+Aura Dock welcomes who arrives, tells what each version brought, and shows its own windows in the dock.
+
+### Added
+
+- A welcome window opens after the install and after each update, with the first steps, the options that start turned off and what the version brought. **Do not show again** stops it, and it stays in **Settings** > **Aura Dock**.
+
+### Changed
+
+- With **Tell me when there is a new version** turned on, the page of Aura Dock in the settings looks for a new version when it opens, at most once an hour, and shows it without **Check**. Clicking the notice opens the page with the new version already there.
+
+### Fixed
+
+- The windows of Aura Dock appear in the dock while they are open, each one with its own icon and name: the Task Manager, About this PC, the preferences of Aura Dock and the welcome. **Terminal**, **Settings** and **Trash** also show when they are open.
+- **Files** is no longer marked as open because of another window of Aura Dock.
+
 ## [0.6.1] - 2026-12-27
 
 ### Fixed

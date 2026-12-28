@@ -14,6 +14,7 @@ internal sealed class AuraDockPage(OwnServices services, PageContext page) : IPr
     private IReadOnlyList<PreferenceRow> CreateRows() =>
     [
         new ViewRow(T("About Aura Dock"), () => new AboutView(services.Machine, () => page.Navigation.OpenFolder(services.Folder)), T("Version, settings folder and error log")),
+        ActionRow.Open(T("Welcome and what is new"), page.Navigation.ShowWelcome, T("The first steps and what this version brought")),
         ..updates.Create(),
         new HeadingRow(T("Preferences")),
         new LanguageRow(services.Language, page).Create(),

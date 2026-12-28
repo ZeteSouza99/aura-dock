@@ -56,7 +56,7 @@ internal sealed class BackgroundServices : IDisposable
 
     private AppUpdateServices CreateUpdates(CoreServices core)
     {
-        var search = new UpdateSearch(new GitHubReleases(updateClient), AppVersion.Current);
+        var search = new UpdateSearch(new GitHubReleases(updateClient), AppVersion.Current, TimeProvider.System);
         var installer = new UpdateInstaller(new UpdateDownload(updateClient, UpdateInstaller.DownloadFolder), AppContext.BaseDirectory);
         return new AppUpdateServices(search, installer, new UpdateNotice(search, new JsonUpdateNoticeRepository(core.Folder), core.Folder, TimeProvider.System));
     }

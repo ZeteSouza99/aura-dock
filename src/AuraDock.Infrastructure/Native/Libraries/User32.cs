@@ -50,6 +50,8 @@ internal static class User32
     [DllImport("user32.dll")] public static extern bool ShowWindowAsync(nint window, int command);
     [DllImport("user32.dll")] public static extern bool IsZoomed(nint window);
     [DllImport("user32.dll")] public static extern bool PostMessageW(nint window, uint message, nint first, nint second);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern bool SetPropW(nint window, string name, nint value);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern nint GetPropW(nint window, string name);
     [DllImport("user32.dll")] public static extern bool LockWorkStation();
     [DllImport("user32.dll")] public static extern bool SetWindowPos(nint window, nint order, int left, int top, int width, int height, uint flags);
     [DllImport("user32.dll")] public static extern bool SystemParametersInfoW(uint action, uint parameter, ref AnimationInfo info, uint update);

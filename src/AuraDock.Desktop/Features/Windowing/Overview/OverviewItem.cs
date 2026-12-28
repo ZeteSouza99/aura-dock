@@ -82,7 +82,8 @@ internal sealed class OverviewItem
     private Border CreateLabel(ShellTheme theme, PopupBrushes brushes, IconLoader icons, Action close)
     {
         var icon = new ContentControl { Width = IconSize, Height = IconSize, Focusable = false, Margin = new Thickness(0, 0, 8, 0) };
-        icons.Load(Window.Target, theme.Appearance, artwork => icon.Content = IconTileFactory.Create(artwork, theme, false));
+        if (Window.Own is { } own) icon.Content = IconTileFactory.CreateOwn(own, theme);
+        else icons.Load(Window.Target, theme.Appearance, artwork => icon.Content = IconTileFactory.Create(artwork, theme, false));
         var glyph = new TextBlock { Text = "\uE711", FontFamily = GlyphText.Family, FontSize = 10, Margin = new Thickness(7) };
         var closeButton = new HoverButton(glyph, brushes.Fill, brushes.FillHover, 12, close) { ToolTip = T("Close window"), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
 

@@ -6,6 +6,7 @@ using System.Windows.Shapes;
 using AuraDock.Desktop.Common.Drawing;
 using AuraDock.Domain.Theming.Icons;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Icons.Analysis;
 using AuraDock.UseCases.Icons.Processing;
 using AuraDock.UseCases.Launcher;
@@ -68,6 +69,7 @@ internal static class IconTileFactory
         OwnApp.Wallpapers => CreateGlyph(theme, "\uE91B", new RgbColor(90, 178, 250), new RgbColor(34, 104, 206)),
         OwnApp.DockSettings => CreateGlyph(theme, "\uE790", new RgbColor(242, 132, 92), new RgbColor(208, 66, 38)),
         OwnApp.About => CreateGlyph(theme, "\uE7F4", new RgbColor(150, 134, 232), new RgbColor(88, 72, 186)),
+        OwnApp.Welcome => CreateGlyph(theme, "\uE734", new RgbColor(96, 165, 250), new RgbColor(37, 99, 235)),
         _ => CreateSettings(theme)
     };
 

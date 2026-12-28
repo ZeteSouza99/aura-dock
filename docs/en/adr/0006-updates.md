@@ -8,7 +8,7 @@ Whoever installs a version needs to know about the next ones, above all when it 
 
 ## Decision
 
-1. The search happens when the person clicks **Procurar**, or once a day if they turn on the notice, which starts off.
+1. The search happens when the person clicks **Procurar**. If they turn on the notice, which starts off, it also happens once a day and when the page of Aura Dock opens in the settings, at most once an hour.
 2. The app asks GitHub for the newest published release. The request has no data of the person or of the computer.
 3. Only an installer in the releases of this repository, over HTTPS, is accepted.
 4. The file must have the size and the SHA-256 that GitHub informs. It stays open from the check until the installer starts, so that it cannot be replaced.

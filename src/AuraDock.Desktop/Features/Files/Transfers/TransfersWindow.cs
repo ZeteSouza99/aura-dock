@@ -1,7 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
 using AuraDock.Desktop.Common.Dialogs;
+using AuraDock.Desktop.Common.Windowing;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Files.Progress;
 
 namespace AuraDock.Desktop.Features.Files.Transfers;
@@ -15,6 +17,7 @@ internal sealed class TransfersWindow : GlassWindow
 
     public TransfersWindow(ShellTheme theme) : base(T("File transfers"), theme, false)
     {
+        WindowIdentity.Set(this, OwnApp.Files);
         // Beside the bar, where each system shows what is in progress.
         isAtBottom = theme.HasPanel;
         Width = 440;

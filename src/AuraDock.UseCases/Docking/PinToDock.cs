@@ -1,11 +1,12 @@
 using AuraDock.Domain.Docking;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Launcher;
 
 namespace AuraDock.UseCases.Docking;
 
 public sealed class PinToDock(IDockEntryRepository repository, IInstalledApps installedApps)
 {
-    public bool CanPin(InstalledApp app) => OwnApps.Find(app.Target) is not { } own || OwnApps.GetDockKind(own) is not null;
+    public bool CanPin(InstalledApp app) => OwnAppTarget.Find(app.Target) is not { } own || OwnDockKinds.FindKind(own) is not null;
 
     public bool IsPinned(InstalledApp app) => repository.LoadDefinitions().Any(item => GetOwnKind(app) is { } kind ? item.Kind == kind : item.StartApp == app.Name);
 
@@ -38,7 +39,7 @@ public sealed class PinToDock(IDockEntryRepository repository, IInstalledApps in
             : new DockItemDefinition { Name = installed.Name, StartApp = installed.Name, Process = running.ProcessName };
     }
 
-    private static DockEntryKind? GetOwnKind(InstalledApp app) => OwnApps.Find(app.Target) is { } own ? OwnApps.GetDockKind(own) : null;
+    private static DockEntryKind? GetOwnKind(InstalledApp app) => OwnAppTarget.Find(app.Target) is { } own ? OwnDockKinds.FindKind(own) : null;
 
     private void Insert(DockItemDefinition item) => repository.Save(DockItemList.Insert(repository.LoadDefinitions(), item));
 

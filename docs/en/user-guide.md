@@ -6,9 +6,15 @@
 
 The installer puts Aura Dock in `%LOCALAPPDATA%\Programs\Aura Dock`, only for your account and without asking for administrator. It keeps your settings when it updates.
 
-To update, open **Settings > Aura Dock** and choose **Check**. If there is a new version, **Update** downloads it, closes the dock, installs and opens it again. Turn on **Tell me when there is a new version** to be told once a day. If you use the zip, the button opens the page of the download. Running the newer installer yourself also works.
+To update, open **Settings > Aura Dock** and choose **Check**. If there is a new version, **Update** downloads it, closes the dock, installs and opens it again. Turn on **Tell me when there is a new version** to be told once a day. With it turned on, this page also looks when it opens, at most once an hour, and shows the new version without **Check**. If you use the zip, the button opens the page of the download. Running the newer installer yourself also works.
 
 To remove it, use **Settings > Apps > Installed apps** in Windows. It asks if you also want to delete your settings, and keeps them if you say no. Pictures you added to `wallpapers` stay in the folder.
+
+## Welcome
+
+After the install, and after each update, Aura Dock opens a window with the first steps, the options that start turned off and what the version brought. What is new comes from inside the program, without the internet.
+
+**Do not show again** stops the window from opening by itself. It stays in **Settings** > **Aura Dock** > **Welcome and what is new**, and there the same button makes it open again after each update.
 
 ## Close it
 

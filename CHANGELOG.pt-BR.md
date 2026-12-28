@@ -4,6 +4,23 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.7.0] - 2026-12-27
+
+O Aura Dock recebe quem chega, conta o que cada versão trouxe e mostra as próprias janelas no dock.
+
+### Adicionado
+
+- Uma janela de boas-vindas abre depois de instalar e depois de cada atualização, com os primeiros passos, as opções que vêm desligadas e o que a versão trouxe. **Não mostrar de novo** faz ela parar, e ela continua em **Configurações** > **Aura Dock**.
+
+### Mudado
+
+- Com **Avisar quando houver versão nova** ligado, a página do Aura Dock nas configurações procura versão nova ao abrir, no máximo uma vez por hora, e mostra sem o **Procurar**. Clicar no aviso abre a página já com a versão nova.
+
+### Corrigido
+
+- As janelas do Aura Dock aparecem no dock enquanto estão abertas, cada uma com o próprio ícone e nome: o Gerenciador de Tarefas, Sobre este PC, os ajustes do Aura Dock e as boas-vindas. **Terminal**, **Configurações** e **Lixeira** também mostram quando estão abertos.
+- **Arquivos** não aparece mais como aberto por causa de outra janela do Aura Dock.
+
 ## [0.6.1] - 2026-12-27
 
 ### Corrigido

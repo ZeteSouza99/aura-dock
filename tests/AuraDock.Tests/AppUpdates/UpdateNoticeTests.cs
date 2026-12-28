@@ -62,9 +62,55 @@ public sealed class UpdateNoticeTests
         Assert.Single(found);
     }
 
+    [Fact]
+    public async Task OpeningTheSettingsDoesNotReachTheInternetUntilItIsTurnedOn()
+    {
+        Assert.False(await Create().RenewAsync());
+
+        Assert.Equal(0, stub.SearchCount);
+    }
+
+    [Fact]
+    public async Task OpeningTheSettingsManyTimesSearchesOnce()
+    {
+        var notice = Create(isOn: true);
+
+        Assert.True(await notice.RenewAsync());
+        clock.Advance(TimeSpan.FromMinutes(59));
+        Assert.False(await notice.RenewAsync());
+        Assert.Equal(1, stub.SearchCount);
+
+        clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.True(await notice.RenewAsync());
+        Assert.Equal(2, stub.SearchCount);
+    }
+
+    [Fact]
+    public async Task OpeningTheSettingsShowsTheVersionWithoutAnnouncingIt()
+    {
+        var notice = Create(isOn: true);
+
+        await notice.RenewAsync();
+        // The search of the day was this one.
+        await notice.UpdateAsync();
+
+        Assert.Empty(found);
+        Assert.Equal(1, stub.SearchCount);
+    }
+
+    [Fact]
+    public async Task OpeningTheSettingsWithoutInternetHasNothingToShow()
+    {
+        var notice = Create(isOn: true);
+        stub.IsOffline = true;
+
+        Assert.False(await notice.RenewAsync());
+        Assert.Single(stub.Messages);
+    }
+
     private UpdateNotice Create(bool? isOn = null)
     {
-        var notice = new UpdateNotice(new UpdateSearch(stub, "0.1.0"), stub, stub, clock);
+        var notice = new UpdateNotice(new UpdateSearch(stub, "0.1.0", clock), stub, stub, clock);
         if (isOn is { } value) notice.IsOn = value;
         notice.Found += release => found.Add(release.Version.ToString());
         return notice;

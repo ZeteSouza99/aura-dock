@@ -56,9 +56,11 @@ Antes de uma versão, ou depois de mexer em um destes:
 - [ ] No KDE, o clique esquerdo e o direito em um app da bandeja, como o OneDrive, abrem o painel e o menu dele junto da barra
 - [ ] No KDE, encostar no canto superior esquerdo da tela, e usar várias vezes o botão que mostra a área de trabalho com muitas janelas abertas
 - [ ] Em cada estilo, testar a lista em **Personalizar tema** > **Atalhos** > **Atalhos em uso**
+- [ ] Abrir o Gerenciador de Tarefas, Sobre este PC e os ajustes do Aura Dock: cada um aparece no dock com o ícone dele, um clique traz para a frente, e ele sai do dock ao fechar
 - [ ] Rolar e apertar o botão do meio sobre o som da barra e sobre um ícone do dock
 - [ ] Abrir todas as páginas das configurações, nos dois idiomas
 - [ ] Trocar o idioma e ver o Aura Dock fechar e abrir de novo
+- [ ] Apagar `state\welcome.json` da pasta de configurações e abrir o Aura Dock: as boas-vindas abrem uma vez, nos dois idiomas, e **Não mostrar de novo** faz parar
 - [ ] Copiar uma pasta grande no Explorador e outra no Aura Dock: o progresso aparece no Aura Dock, e pausar, continuar e cancelar funcionam
 - [ ] Copiar um arquivo sobre outro com o mesmo nome: a pergunta do Windows aparece
 - [ ] Fechar o Aura Dock no meio de uma cópia: a janela do Windows volta e a cópia termina

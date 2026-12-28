@@ -8,7 +8,7 @@ Quem instala uma versão precisa saber das próximas, principalmente quando uma 
 
 ## Decisão
 
-1. A busca acontece quando a pessoa clica em **Procurar**, ou uma vez por dia se ela ligar o aviso, que vem desligado.
+1. A busca acontece quando a pessoa clica em **Procurar**. Se ela ligar o aviso, que vem desligado, a busca também acontece uma vez por dia e quando a página do Aura Dock abre nas configurações, no máximo uma vez por hora.
 2. O app pergunta ao GitHub qual é a versão publicada mais nova. A consulta não leva dados da pessoa nem do computador.
 3. Só é aceito um instalador das releases deste repositório, por HTTPS.
 4. O arquivo precisa ter o tamanho e o SHA-256 que o GitHub informa. Ele fica aberto da conferência até o instalador começar, para não poder ser trocado.
