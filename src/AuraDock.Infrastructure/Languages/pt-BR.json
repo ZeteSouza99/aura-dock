@@ -1502,7 +1502,7 @@
   "The keys of each style, the files, the terminal and everything else.": "As teclas de cada estilo, os arquivos, o terminal e todo o resto.",
   "Options to turn on if you want": "Opções para ligar se quiser",
   "Aura Dock opens when you sign in to Windows.": "O Aura Dock abre quando você entra no Windows.",
-  "Checks GitHub once a day. Without it, Aura Dock never uses the internet by itself.": "Consulta o GitHub uma vez por dia. Sem isso, o Aura Dock nunca usa a internet sozinho.",
+  "Checks GitHub once a day, and when you open Settings > Aura Dock. Without it, Aura Dock never uses the internet by itself.": "Consulta o GitHub uma vez por dia, e quando você abre Configurações > Aura Dock. Sem isso, o Aura Dock nunca usa a internet sozinho.",
   "New in version {0}": "Novidades da versão {0}",
   "New in this version": "Novidades desta versão",
   "See all the versions": "Ver todas as versões",

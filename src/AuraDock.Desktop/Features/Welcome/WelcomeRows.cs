@@ -23,7 +23,7 @@ internal sealed class WelcomeRows(WelcomeServices services, Action<SettingsPage>
     [
         new HeadingRow(T("Options to turn on if you want")),
         SwitchRow.Create(T("Open with Windows"), () => services.Startup.StartsAuraDock, value => services.Startup.StartsAuraDock = value, T("Aura Dock opens when you sign in to Windows.")),
-        SwitchRow.Create(T("Tell me when there is a new version"), () => services.Notice.IsOn, value => services.Notice.IsOn = value, T("Checks GitHub once a day. Without it, Aura Dock never uses the internet by itself."))
+        SwitchRow.Create(T("Tell me when there is a new version"), () => services.Notice.IsOn, value => services.Notice.IsOn = value, T("Checks GitHub once a day, and when you open Settings > Aura Dock. Without it, Aura Dock never uses the internet by itself."))
     ];
 
     public IReadOnlyList<PreferenceRow> CreateNews()
