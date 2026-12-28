@@ -4,6 +4,16 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+### Added
+
+- The menu of a drive in **Files** has **Rename…** and **Format…**, in the sidebar and in **This PC**. Formatting opens the window of Windows, and the drive of Windows is never offered.
+
+### Fixed
+
+- **Eject** appears in the menu of a removable drive in **This PC**, and not only in the sidebar.
+
 ## [0.7.0] - 2026-12-27
 
 Aura Dock welcomes who arrives, tells what each version brought, and shows its own windows in the dock.
