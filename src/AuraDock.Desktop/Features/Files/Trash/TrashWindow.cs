@@ -1,5 +1,7 @@
 using AuraDock.Desktop.Common.Dialogs;
+using AuraDock.Desktop.Common.Windowing;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Files.Trash;
 
 namespace AuraDock.Desktop.Features.Files.Trash;
@@ -10,6 +12,7 @@ internal sealed class TrashWindow : GlassWindow
 
     public TrashWindow(ITrash trash, ShellTheme theme) : base(T("Trash"), theme, true)
     {
+        WindowIdentity.Set(this, OwnApp.Trash);
         Width = 820;
         Height = 520;
         MinWidth = 600;

@@ -103,7 +103,8 @@ internal sealed class MenuCatalog(
 
     private IEnumerable<MenuEntry> GetAppEntries(DockEntry entry)
     {
-        yield return new MenuEntry(T("New window"), () => launcher.Launch(entry));
+        // The ones of Aura Dock have a single window.
+        if (entry.Own is null) yield return new MenuEntry(T("New window"), () => launcher.Launch(entry));
 
         var openWindows = windows.GetOpenWindows().Where(window => entry.BelongsTo(window)).ToList();
         if (openWindows.Count > 1)
@@ -130,7 +131,7 @@ internal sealed class MenuCatalog(
     private IEnumerable<MenuEntry> GetRecentApps()
     {
         const int count = 4;
-        var recent = library.GetRecent(count + OwnApps.All.Count).Where(app => OwnApps.Find(app.Target) is null).Take(count).ToList();
+        var recent = library.GetRecent(count + OwnApps.All.Count).Where(app => OwnAppTarget.Find(app.Target) is null).Take(count).ToList();
         foreach (var app in recent) yield return new MenuEntry(app.Name, () => launcher.Launch(DockEntry.ForTarget(app.Name, app.Target)), T("Recent", "one"));
         if (recent.Count > 0) yield return MenuEntry.Separator;
     }

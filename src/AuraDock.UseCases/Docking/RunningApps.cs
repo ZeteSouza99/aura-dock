@@ -31,9 +31,11 @@ public sealed class RunningApps(IAppTitleResolver titles, TimeProvider clock)
         return true;
     }
 
+    // A window of ours that belongs to no app, like the dock itself, has nothing to show.
     private static bool IsApp(AppWindow window) =>
-        AppFilter.IsApp(window) && !window.ProcessName.Equals(OwnProcessName, StringComparison.OrdinalIgnoreCase);
+        window.Own is not null || AppFilter.IsApp(window) && !window.ProcessName.Equals(OwnProcessName, StringComparison.OrdinalIgnoreCase);
 
-    private DockEntry CreateEntry(AppWindow window) =>
-        new(DockEntryKind.App, AppNaming.GetName(window, titles), window.ProcessName, window.Target, window.IsShellItem);
+    private DockEntry CreateEntry(AppWindow window) => window.Own is { } own
+        ? new(OwnDockKinds.FindKind(own) ?? DockEntryKind.App, AppNaming.GetName(window, titles), "", window.Target)
+        : new(DockEntryKind.App, AppNaming.GetName(window, titles), window.ProcessName, window.Target, window.IsShellItem);
 }

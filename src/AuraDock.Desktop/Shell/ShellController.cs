@@ -539,7 +539,13 @@ internal sealed class ShellController : IDisposable
 
         if (openEntry.FindWindow(entry) is { } window) openEntry.Activate(window);
         // A window that closed in the meantime must not start its app again.
-        else if (entry.Kind != DockEntryKind.MinimizedWindow) Launch(entry, () => openEntry.OpenNew(entry));
+        else if (entry.Kind != DockEntryKind.MinimizedWindow) OpenApp(entry);
+    }
+
+    private void OpenApp(DockEntry entry)
+    {
+        if (entry.Own is { } own) Open(own);
+        else Launch(entry, () => openEntry.OpenNew(entry));
     }
 
     private void Launch(DockEntry entry, Action open)
@@ -582,7 +588,7 @@ internal sealed class ShellController : IDisposable
         {
             case DockEntryKind.Files: files.OpenNew(theme); break;
             case DockEntryKind.Terminal: terminal.OpenNew(); break;
-            case DockEntryKind.App: Launch(entry, () => openEntry.OpenNew(entry)); break;
+            case DockEntryKind.App: OpenApp(entry); break;
         }
     }
 
@@ -618,7 +624,7 @@ internal sealed class ShellController : IDisposable
         return true;
     }
 
-    // The process of Files is also the one of every other window of ours.
+    // The window of the transfers also belongs to Files, but is not a folder to choose.
     private IReadOnlyList<AppWindow> FindWindows(DockEntry entry)
     {
         var open = openEntry.FindWindows(entry);
@@ -680,6 +686,7 @@ internal sealed class ShellController : IDisposable
             case OwnApp.Wallpapers: systemWindows.ShowWallpapers(); break;
             case OwnApp.Trash: systemWindows.ShowTrash(); break;
             case OwnApp.About: systemWindows.ShowAbout(); break;
+            case OwnApp.Welcome: systemWindows.ShowWelcome(); break;
         }
     }
 

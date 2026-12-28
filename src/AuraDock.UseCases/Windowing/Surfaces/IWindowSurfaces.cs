@@ -14,4 +14,5 @@ public interface IWindowSurfaces
     void OrderAbove(nint window, nint other);
     void KeepAbove(nint window, nint other);
     void RaiseToTop(nint window);
+    void Identify(nint window, OwnApp app);
 }

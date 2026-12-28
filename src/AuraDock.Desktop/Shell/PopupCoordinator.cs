@@ -204,7 +204,7 @@ internal sealed class PopupCoordinator : IDisposable
     private void OpenInstalledApp(InstalledApp app)
     {
         library.RegisterLaunch(app.Target);
-        if (OwnApps.Find(app.Target) is { } own) OwnAppRequested?.Invoke(own);
+        if (OwnAppTarget.Find(app.Target) is { } own) OwnAppRequested?.Invoke(own);
         else launcher.Launch(DockEntry.ForTarget(app.Name, app.Target));
     }
 

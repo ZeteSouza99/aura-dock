@@ -56,6 +56,7 @@ Before a release, or after changing one of these:
 - [ ] In KDE, a left and a right click on a tray app, such as OneDrive, open its panel and its menu beside the bar
 - [ ] In KDE, touch the top left corner of the screen, and use the button that shows the desktop several times with many windows open
 - [ ] In each style, try the list in **Customize theme** > **Shortcuts** > **Shortcuts in use**
+- [ ] Open the Task Manager, About this PC and the preferences of Aura Dock: each one appears in the dock with its icon, a click brings it to the front, and it leaves the dock when it closes
 - [ ] Turn the wheel and press the middle button over the sound of the bar and over an icon of the dock
 - [ ] Open every page of the settings, in both languages
 - [ ] Change the language, and see Aura Dock close and open again

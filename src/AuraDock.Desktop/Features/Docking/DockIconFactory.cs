@@ -3,6 +3,7 @@ using AuraDock.Desktop.Common.Icons;
 using AuraDock.Desktop.Features.Windowing.Previews;
 using AuraDock.Domain.Docking;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Files.Trash;
 
 namespace AuraDock.Desktop.Features.Docking;
@@ -22,10 +23,11 @@ internal sealed class DockIconFactory(IconArtworkSource artworks, ITrash trash, 
         _ => CreateApp(entry, theme)
     };
 
-    // The program file of Aura Dock has no icon of its own.
+    // The program file of Aura Dock has no icon of its own, for the windows that belong to none of its apps.
     private FrameworkElement CreateOwner(DockEntry entry, ShellTheme theme) =>
         entry.Target.Equals(Environment.ProcessPath, StringComparison.OrdinalIgnoreCase) ? IconTileFactory.CreateFiles(theme) : CreateApp(entry, theme);
 
-    private FrameworkElement CreateApp(DockEntry entry, ShellTheme theme) =>
-        IconTileFactory.Create(artworks.LoadCached(entry.Target, theme.Appearance, PixelSize), theme, entry.HasTile);
+    private FrameworkElement CreateApp(DockEntry entry, ShellTheme theme) => OwnAppTarget.Find(entry.Target) is { } own
+        ? IconTileFactory.CreateOwn(own, theme)
+        : IconTileFactory.Create(artworks.LoadCached(entry.Target, theme.Appearance, PixelSize), theme, entry.HasTile);
 }

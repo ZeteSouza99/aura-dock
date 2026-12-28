@@ -13,6 +13,7 @@ using AuraDock.Desktop.Features.Menus;
 using AuraDock.Desktop.Features.Terminal;
 using AuraDock.Domain.Files.Places;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 using AuraDock.UseCases.Common.Formatting;
 using AuraDock.UseCases.Files.Browsing;
 
@@ -36,6 +37,7 @@ public partial class FilesWindow : Window, IThemedWindow
 
     internal FilesWindow(Func<FilesTheme, string?, double, FilesViewModel> openFolder, FilesServices services, ShellTheme theme, FilesActions actions, Func<string, Action<string>, TerminalPanel> createTerminal, string? start)
     {
+        WindowIdentity.Set(this, OwnApp.Files);
         this.openFolder = openFolder;
         this.services = services;
         this.theme = theme;

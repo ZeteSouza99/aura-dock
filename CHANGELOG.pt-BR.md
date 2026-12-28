@@ -14,6 +14,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 
 - Com **Avisar quando houver versão nova** ligado, a página do Aura Dock nas configurações procura versão nova ao abrir, no máximo uma vez por hora, e mostra sem o **Procurar**. A versão do aviso já está lá quando se clica no aviso.
 
+### Corrigido
+
+- As janelas do Aura Dock aparecem no dock enquanto estão abertas, cada uma com o próprio ícone e nome: o Gerenciador de Tarefas, Sobre este PC, os ajustes do Aura Dock e as boas-vindas. **Terminal**, **Configurações** e **Lixeira** também mostram quando estão abertos.
+- **Arquivos** não aparece mais como aberto por causa de outra janela do Aura Dock.
+
 ## [0.6.1] - 2026-12-27
 
 ### Corrigido

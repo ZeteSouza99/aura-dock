@@ -3,10 +3,12 @@ using System.Windows.Controls;
 using AuraDock.Desktop.Common.Controls;
 using AuraDock.Desktop.Common.Dialogs;
 using AuraDock.Desktop.Common.Drawing;
+using AuraDock.Desktop.Common.Windowing;
 using AuraDock.Desktop.Features.Preferences.Layout;
 using AuraDock.Desktop.Features.Preferences.Rows;
 using AuraDock.Desktop.Features.ThemeEditing;
 using AuraDock.Domain.Theming;
+using AuraDock.Domain.Windowing;
 
 namespace AuraDock.Desktop.Features.Welcome;
 
@@ -22,6 +24,7 @@ internal sealed class WelcomeWindow : GlassWindow
 
     public WelcomeWindow(WelcomeServices services, ShellTheme theme, Action<SettingsPage> showSettings) : base(T("Welcome"), theme, false)
     {
+        WindowIdentity.Set(this, OwnApp.Welcome);
         this.services = services;
         // Marking it changes the answer, and the order of the parts depends on it.
         var isAfterUpdate = services.Opening.IsAfterUpdate;
