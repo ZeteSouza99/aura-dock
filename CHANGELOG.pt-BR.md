@@ -4,6 +4,19 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## Não lançado
+
+### Alterado
+
+- As janelas do Aura Dock têm animação ao voltar, como as dos apps.
+- Minimizar e reabrir janelas usa menos memória: cerca de 100 MB em uma tela de 1920 x 1200.
+
+### Corrigido
+
+- Com a escala da tela acima de 100%, a animação de minimizar ficava maior que a janela e terminava ao lado do ícone.
+- Com o ponteiro sobre o dock, a animação não acompanhava o ícone enquanto ele mudava de tamanho.
+- Quando uma janela voltava, o fim da animação anterior aparecia por um instante antes da nova.
+
 ## [0.7.0] - 2026-12-27
 
 O Aura Dock recebe quem chega, conta o que cada versão trouxe e mostra as próprias janelas no dock.

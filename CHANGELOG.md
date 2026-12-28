@@ -4,6 +4,19 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+### Changed
+
+- The windows of Aura Dock are animated when they come back, like the ones of the apps.
+- Minimizing and bringing windows back uses less memory: about 100 MB on a 1920 x 1200 screen.
+
+### Fixed
+
+- With the scale of the screen above 100%, the minimize animation was larger than the window and ended beside the icon.
+- With the pointer over the dock, the animation did not follow the icon as it changed size.
+- When a window came back, the end of the last animation appeared for a moment before the new one.
+
 ## [0.7.0] - 2026-12-27
 
 Aura Dock welcomes who arrives, tells what each version brought, and shows its own windows in the dock.
