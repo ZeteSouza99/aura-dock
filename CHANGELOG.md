@@ -4,7 +4,9 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## [0.8.0] - 2026-12-28
+
+Files renames, formats and ejects a drive from its own menu.
 
 ### Added
 
