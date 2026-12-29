@@ -9,7 +9,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 ### Alterado
 
 - As janelas do Aura Dock têm animação ao voltar, como as dos apps.
-- Minimizar e reabrir janelas usa menos memória: cerca de 100 MB em uma tela de 1920 x 1200.
+- Minimizar e reabrir janelas usa cerca de 100 MB a menos de memória em uma tela de 1920 x 1200.
 
 ### Corrigido
 

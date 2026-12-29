@@ -9,7 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - The windows of Aura Dock are animated when they come back, like the ones of the apps.
-- Minimizing and bringing windows back uses less memory: about 100 MB on a 1920 x 1200 screen.
+- Minimizing and bringing windows back uses about 100 MB less memory on a 1920 x 1200 screen.
 
 ### Fixed
 
