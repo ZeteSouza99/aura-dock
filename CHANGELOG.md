@@ -17,6 +17,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - With the pointer over the dock, the animation did not follow the icon as it changed size.
 - When a window came back, the end of the last animation appeared for a moment before the new one.
 
+## [0.8.0] - 2026-12-28
+
+Files renames, formats and ejects a drive from its own menu.
+
+### Added
+
+- The menu of a drive in **Files** has **Rename…** and **Format…**, in the sidebar and in **This PC**. Formatting opens the window of Windows, and the drive of Windows is never offered.
+
+### Fixed
+
+- **Eject** appears in the menu of a removable drive in **This PC**, and not only in the sidebar.
+
 ## [0.7.0] - 2026-12-27
 
 Aura Dock welcomes who arrives, tells what each version brought, and shows its own windows in the dock.
